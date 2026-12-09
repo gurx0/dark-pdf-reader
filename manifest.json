@@ -1,0 +1,10 @@
+{
+  "id": "dark-pdf-reader",
+  "name": "Dark PDF Reader",
+  "version": "1.3.0",
+  "minAppVersion": "1.12.0",
+  "description": "Dark mode for PDFs with automatic scan detection, per-page cache, preloading, and settings.",
+  "author": "Alexander",
+  "authorUrl": "https://github.com/gurx0",
+  "isDesktopOnly": true
+}
