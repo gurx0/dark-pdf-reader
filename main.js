@@ -66,7 +66,6 @@ class DarkPdfReaderSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Dark PDF Reader" });
 
     new Setting(containerEl)
       .setName("Тёмный режим PDF")
