@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const source = resolve(root, "src", "main.js");
+const source = resolve(root, "src", "plugin.js");
 const output = resolve(root, "main.js");
 
 const code = await readFile(source, "utf8");

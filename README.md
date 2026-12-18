@@ -71,7 +71,7 @@ The plugin works entirely offline. It does not send documents, page images, file
 
 ## Development
 
-The source of truth lives in the `pdf-reader` repository under `obsidian/dark-pdf-reader/`. This repository mirrors it in `src/main.js`. Run `npm run build` to regenerate the root `main.js` that Obsidian loads.
+The source of truth lives in the `pdf-reader` repository under `obsidian/dark-pdf-reader/`. This repository mirrors it in `src/plugin.js`. Run `npm run build` to regenerate the root `main.js` that Obsidian loads. The source file is deliberately not named `main.js`, so clean-build verification tools that remove generated `main.js` files do not delete the source.
 
 For a release, update `manifest.json` and `package.json`, add the new version to `versions.json` when `minAppVersion` changes, commit, and push a tag equal to the manifest version. The release workflow rebuilds `main.js`, checks that it matches the committed file, attests the release assets, and creates the GitHub release.
 

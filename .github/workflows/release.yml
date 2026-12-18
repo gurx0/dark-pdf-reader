@@ -24,7 +24,9 @@ jobs:
       - name: Validate plugin
         run: |
           npm ci --ignore-scripts
+          rm -f main.js
           npm run build
+          test -f main.js
           git diff --exit-code -- main.js
           test -f manifest.json
           test -f styles.css
