@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -15,9 +17,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Validate plugin
         run: |
-          node --check main.js
+          npm ci --ignore-scripts
+          npm run build
+          git diff --exit-code -- main.js
           test -f manifest.json
           test -f styles.css
           test -f versions.json
@@ -29,6 +37,14 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match manifest version $VERSION"
             exit 1
           fi
+
+      - name: Attest release assets
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
 
       - name: Create release
         env:

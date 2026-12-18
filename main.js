@@ -289,33 +289,15 @@ module.exports = class DarkPdfReaderPlugin extends Plugin {
         return this.app.loadLocalStorage(THEME_KEY);
       }
     } catch {
-      /* fall back to localStorage */
+      /* ignore */
     }
-
-    try {
-      const raw = window.localStorage.getItem(`${this.app.appId}-${THEME_KEY}`);
-      return raw === null ? null : JSON.parse(raw);
-    } catch {
-      return null;
-    }
+    return null;
   }
 
   writeTheme(value) {
     try {
       if (typeof this.app.saveLocalStorage === "function") {
         this.app.saveLocalStorage(THEME_KEY, value);
-        return;
-      }
-    } catch {
-      /* fall back to localStorage */
-    }
-
-    try {
-      const key = `${this.app.appId}-${THEME_KEY}`;
-      if (value === null || value === undefined) {
-        window.localStorage.removeItem(key);
-      } else {
-        window.localStorage.setItem(key, JSON.stringify(value));
       }
     } catch {
       /* ignore */

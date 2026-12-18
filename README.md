@@ -18,8 +18,6 @@ Obsidian's built-in PDF view already inverts text pages in dark mode, but it doe
 
 ### Community plugins
 
-Once the plugin is published:
-
 1. Open **Settings → Community plugins → Browse**.
 2. Search for **Dark PDF Reader**.
 3. Install and enable the plugin.
@@ -73,10 +71,13 @@ The plugin works entirely offline. It does not send documents, page images, file
 
 ## Development
 
-The source of truth lives in the `pdf-reader` repository under `obsidian/dark-pdf-reader/`. For a release, copy `main.js`, `manifest.json`, and `styles.css` to the root of this repository, update `versions.json` if `minAppVersion` changes, and push a tag equal to the manifest version.
+The source of truth lives in the `pdf-reader` repository under `obsidian/dark-pdf-reader/`. This repository mirrors it in `src/main.js`. Run `npm run build` to regenerate the root `main.js` that Obsidian loads.
+
+For a release, update `manifest.json` and `package.json`, add the new version to `versions.json` when `minAppVersion` changes, commit, and push a tag equal to the manifest version. The release workflow rebuilds `main.js`, checks that it matches the committed file, attests the release assets, and creates the GitHub release.
 
 ```bash
-node --check main.js
+npm ci --ignore-scripts
+npm run build
 ```
 
 ## License
